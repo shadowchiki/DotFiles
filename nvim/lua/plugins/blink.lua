@@ -2,9 +2,13 @@ return {
 	{
 		"saghen/blink.cmp",
 		version = "1.*",
+        dependencies = {
+            "L3MON4D/LuaSnip"
+        },
 		opts = {
 			keymap = {
 				preset = "enter",
+                ["Esc"] = { "cancel", "fallback" },
 				["<C-y>"] = { "select_and_accept" },
 			},
 			completion = {
@@ -44,7 +48,7 @@ return {
 				default = { "lsp", "snippets", "path", "buffer" },
 			},
 			snippets = {
-				preset = "mini_snippets",
+				preset = "luasnip",
 			},
 			appearance = {
 				nerd_font_variant = "mono",
