@@ -1,70 +1,35 @@
--- Keymaps are automatically loaded on the VeryLazy event
--- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
--- Add any additional keymaps here
-local keymap = vim.keymap
-keymap.set("n", "<C-a>", "gg<S-v>G", { desc = "Select all text" })
-keymap.set("n", "<leader>fH", function()
-	local cwd = vim.fn.input("Insert path to find", "", "dir")
-	if cwd and cwd ~= "" then
-		vim.cmd(":Telescope find_files cwd=" .. cwd)
-	end
-end, { desc = "Find files from specific route", silent = true })
+vim.g.mapleader = " "
 
-keymap.set("n", "<leader>fh", function()
-	local cwd = vim.fn.input("Insert path to find", vim.fn.expand("$HOME") .. "/", "dir")
-	if cwd and cwd ~= "" then
-		vim.cmd(":Telescope find_files cwd=" .. cwd)
-	end
-end, { desc = "Find files from $HOME", silent = true })
+local map = vim.keymap.set
 
-vim.api.nvim_create_autocmd("FileType", {
-	pattern = "cpp",
-	callback = function()
-		keymap.set(
-			"n",
-			"<leader>cp",
-			":%s/= 0/override/g<CR>",
-			{ desc = "Replace = 0 to override", noremap = true, silent = true }
-		)
-	end,
-})
+map("n", "<Esc>", "<cmd>nohlsearch<CR>")
+map("n", "<leader>q", "<cmd>quit<CR>")
 
--- keymap.set("n", "<leader>cf", function()
---   vim.g.autoformat = true
--- 	vim.lsp.buf.format({ async = true })
---   vim.g.autoformat = false
--- end, { desc = "Format code" })
+map("x", "<", "<gv")
+map("x", ">", ">gv")
 
-vim.keymap.set("n", "<leader>o", "<CMD>Oil<CR>", { desc = "Open parent directory" })
+map("n", "<A-j>", "<cmd>execute 'move .+' . v:count1<cr>==", { desc = "Move Down" })
+map("n", "<A-k>", "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==", { desc = "Move Up" })
+map("v", "<A-j>", ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", { desc = "Move Down" })
+map("v", "<A-k>", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", { desc = "Move Up" })
 
-keymap.set("n", "<leader>bw", function()
-	local function get_workspace_root_for_buf(bufnr)
-		local clients = vim.lsp.get_clients({ bufnr = bufnr })
-		for _, client in ipairs(clients) do
-			local workspaces = client.workspace_folders
-			if workspaces then
-				for _, ws in ipairs(workspaces) do
-					return vim.uri_to_fname(ws.uri)
-				end
-			elseif client.config.root_dir then
-				return client.config.root_dir
-			end
-		end
-		return nil
-	end
+map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
+map("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
+map("n", "[b", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
+map("n", "]b", "<cmd>bnext<cr>", { desc = "Next Buffer" })
 
-	local bufnr = vim.api.nvim_get_current_buf()
-	local current_root = get_workspace_root_for_buf(bufnr) or vim.fn.getcwd()
-	local bufs = vim.api.nvim_list_bufs()
+map("n", "<C-s>", "<cmd>w<CR>", { desc = "Save Buffer"})
 
-	for _, buf in ipairs(bufs) do
-		local bufname = vim.api.nvim_buf_get_name(buf)
-		local bufroot = get_workspace_root_for_buf(buf)
-		if bufname ~= "" and vim.bo[buf].buflisted and not vim.bo[buf].modified then
-			if not bufroot or bufroot ~= current_root then
-				vim.api.nvim_buf_delete(buf, { force = true })
-			end
-		end
-	end
-	vim.notify("Buffers out of workspace closed", vim.log.levels.INFO)
-end, { desc = "Delete buffers out of workspace" })
+map("n", "<leader>qq", "<cmd>quit<CR>", { desc = "Quit"})
+
+map("n", "[d", function()
+        vim.diagnostic.jump({ count = -1})
+    end ,
+    { desc = "Previous Diagnostic" })
+map("n", "]d", function()
+        vim.diagnostic.jump({ count = 1})
+    end,
+    { desc = "Next Diagnostic" })
+
+
+

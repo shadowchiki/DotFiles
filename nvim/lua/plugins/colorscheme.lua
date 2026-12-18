@@ -1,3 +1,37 @@
+-- return {
+--     {
+--         "AlexvZyl/nordic.nvim",
+--         lazy = false,
+--         priority = 1000,
+--
+--         opts = {
+--             -- Nordic configuration
+--         },
+--
+--         config = function(_, opts)
+--             require("nordic").setup(opts)
+--             vim.cmd.colorscheme("nordic")
+--             require("config.highlights").setup()
+--
+--             vim.api.nvim_set_hl(0, "StatusLine", {
+--                 fg = "#D8DEE9",
+--                 bg = "#3B4252"
+--             })
+--
+--             vim.api.nvim_set_hl(0, "StatusLineNC", {
+--                 fg = "#616E88",
+--                 bg = "#2E3440"
+--             })
+--
+--             vim.api.nvim_set_hl(0, "MiniFilesBorder", {
+--                 fg = "#5E81AC",
+--                 bg = "NONE",
+--             })
+--
+--         end,
+--     },
+-- }
+
 return {
 	"rmehri01/onenord.nvim",
 	lazy = false,
@@ -27,3 +61,4 @@ return {
 		vim.cmd("colorscheme onenord")
 	end,
 }
+

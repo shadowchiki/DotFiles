@@ -1,30 +1,40 @@
 return {
-	{ "nvim-treesitter/playground", cmd = "TSPlaygroundToggle" },
-	{
-		"nvim-treesitter/nvim-treesitter",
-		opts = {
-			ensure_installed = {
-				"cmake",
-				"cpp",
-				"gitignore",
-				"http",
-				"java",
-				"scss",
-				"sql",
-				"typescript",
-				"javascript",
-			},
-			query_linter = {
-				enable = true,
-				use_virtual_text = true,
-				lint_events = { "BufWrite", "CursorHold" },
-			},
-			playground = {
-				enable = true,
-				disable = {},
-				updatetime = 25,
-				persist_queries = true,
-			},
-		},
-	},
+    {
+        "nvim-treesitter/nvim-treesitter",
+        lazy = false,
+        build = ":TSUpdate",
+        config = function()
+
+            local group = vim.api.nvim_create_augroup(
+                "TreesitterConfig",
+                { clear = true }
+            )
+
+            vim.api.nvim_create_autocmd("FileType", {
+                group = group,
+                pattern = {
+                    "c",
+                    "cpp",
+                    "cmake",
+                    "java",
+                    "kotlin",
+                    "lua",
+                    "python",
+                    "qmljs",
+                    "bash",
+                    "json",
+                    "yaml",
+                    "toml",
+                    "markdown",
+                    "vim",
+                    "vimdoc",
+                    "sql",
+                    "idl"
+                },
+                callback = function()
+                    vim.treesitter.start()
+                end
+            })
+        end
+    },
 }

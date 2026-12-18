@@ -1,0 +1,12 @@
+{
+    "Test function": {
+        "prefix": "testfn",
+        "body": [
+            "void ${1:functionName}() {",
+            "    $2",
+            "}"
+        ],
+        "description": "Test function"
+    }
+}
+
