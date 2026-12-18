@@ -23,19 +23,19 @@ vim.opt.foldenable = true
 vim.opt.foldlevel = 99
 
 vim.opt.fillchars = {
-    fold = " ",
-    foldopen = "",
-    foldclose = "",
-    foldsep = " ",
-    eob = " ",
+	fold = " ",
+	foldopen = "",
+	foldclose = "",
+	foldsep = " ",
+	eob = " ",
 }
+vim.opt.cmdheight = 0
+vim.opt.showmode = false
 
 vim.opt.foldtext = "v:lua.CustomFoldText()"
 
 function _G.CustomFoldText()
-    local line = vim.fn.getline(vim.v.foldstart)
-    local lines = vim.v.foldend - vim.v.foldstart + 1
-    return "  " .. line:gsub("^%s*", "") .. " -> " .. lines .. " lines"
+	local line = vim.fn.getline(vim.v.foldstart)
+	local lines = vim.v.foldend - vim.v.foldstart + 1
+	return "  " .. line:gsub("^%s*", "") .. " -> " .. lines .. " lines"
 end
-
-

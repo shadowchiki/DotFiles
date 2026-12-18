@@ -80,15 +80,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 		vim.keymap.set(
 			"n",
-			"gr",
-			vim.lsp.buf.references,
-			vim.tbl_extend("force", opts, {
-				desc = "Find References",
-			})
-		)
-
-		vim.keymap.set(
-			"n",
 			"K",
 			vim.lsp.buf.hover,
 			vim.tbl_extend("force", opts, {

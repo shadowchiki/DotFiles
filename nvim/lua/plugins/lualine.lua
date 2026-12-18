@@ -30,9 +30,10 @@ return {
 				lualine_c = {
 					{
 						"filename",
+						file_status = true,
 						path = 1,
 						symbols = {
-							modified = " ●",
+							modified = " [✎]",
 							readonly = " ",
 							unnamed = "[No Name]",
 						},
@@ -43,6 +44,18 @@ return {
 					{
 						"diagnostics",
 						sources = { "nvim_diagnostic" },
+					},
+					{
+						function()
+							local recording = vim.fn.reg_recording()
+
+							if recording == "" then
+								return ""
+							end
+
+							return "@ Recording @" .. recording
+						end,
+						color = { fg = "#EBCB8B", gui = "bold" },
 					},
 					"filetype",
 					"encoding",
@@ -57,5 +70,19 @@ return {
 				},
 			},
 		},
+        config = function (_, opts)
+            require("lualine").setup(opts)
+
+            local group = vim.api.nvim_create_augroup("LualineMacroRecording", {
+                clear = true
+            })
+
+            vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave", }, {
+                group = group,
+                callback = function ()
+                    require("lualine").refresh()
+                end
+            })
+        end
 	},
 }

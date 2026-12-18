@@ -1,4 +1,4 @@
-return {
+return{
 	{
 		"folke/snacks.nvim",
 		cmd = "Snacks",
@@ -154,7 +154,42 @@ return {
 				desc = "Find Files (workspace)",
 			},
 			{
-				"<leader>fg",
+				"<leader>fH",
+				function()
+					Snacks.picker.files({
+						cwd = vim.fn.expand("~/workspace"),
+					})
+				end,
+				desc = "Find Files (workspace)",
+			},
+			{
+				"<leader>fdH",
+				function()
+					local cwd = vim.fn.input("Insert path to find: ", "", "dir")
+
+					if cwd ~= "" then
+						Snacks.picker.files({
+							cwd = vim.fn.expand(cwd),
+						})
+					end
+				end,
+				desc = "Find files from specific path",
+			},
+			{
+				"<leader>fdh",
+				function()
+					local cwd = vim.fn.input("Insert path to find: ", vim.fn.expand("$HOME") .. "/", "dir")
+
+					if cwd ~= "" then
+						Snacks.picker.files({
+							cwd = vim.fn.expand(cwd),
+						})
+					end
+				end,
+				desc = "Find files from $HOME",
+			},
+			{
+				"<leader>fG",
 				function()
 					Snacks.picker.grep({
 						cwd = vim.fn.getcwd(),
@@ -163,7 +198,7 @@ return {
 				desc = "Live Grep (cwd)",
 			},
 			{
-				"<leader>fG",
+				"<leader>fg",
 				function()
 					local file = vim.api.nvim_buf_get_name(0)
 					local cwd = file ~= "" and vim.fn.fnamemodify(file, ":h") or vim.fn.getcwd()
@@ -189,7 +224,7 @@ return {
 				desc = "Help Tags",
 			},
 			{
-				"<leader>fd",
+				"<leader>fdd",
 				function()
 					local cwd = vim.fn.getcwd()
 
@@ -291,8 +326,8 @@ return {
 				"<leader>e",
 				function()
 					Snacks.explorer({
-                        cwd = vim.fn.expand("%:p:h")
-                    })
+						cwd = vim.fn.expand("%:p:h"),
+					})
 				end,
 				desc = "File Explorer",
 			},
@@ -300,8 +335,8 @@ return {
 				"<leader>E",
 				function()
 					Snacks.explorer({
-                        cwd = vim.fn.getcwd()
-                    })
+						cwd = vim.fn.getcwd(),
+					})
 				end,
 				desc = "File Explorer (cwd)",
 			},

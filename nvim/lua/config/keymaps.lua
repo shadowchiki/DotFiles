@@ -3,7 +3,6 @@ vim.g.mapleader = " "
 local map = vim.keymap.set
 
 map("n", "<Esc>", "<cmd>nohlsearch<CR>")
-map("n", "<leader>q", "<cmd>quit<CR>")
 
 map("x", "<", "<gv")
 map("x", ">", ">gv")
