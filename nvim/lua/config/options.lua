@@ -5,6 +5,7 @@ vim.opt.splitright = true
 vim.opt.expandtab = true
 vim.opt.shiftwidth = 4
 vim.opt.tabstop = 4
+vim.opt.softtabstop = 4
 vim.opt.smartindent = true
 
 vim.opt.ignorecase = true
@@ -29,6 +30,15 @@ vim.opt.fillchars = {
 	foldsep = " ",
 	eob = " ",
 }
+
+vim.opt.list = false
+vim.opt.listchars = {
+	space = "·",
+	tab = "→ ",
+	trail = "·",
+	nbsp = "␣",
+}
+
 vim.opt.cmdheight = 0
 vim.opt.showmode = false
 
