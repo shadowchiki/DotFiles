@@ -1,4 +1,4 @@
-return{
+return {
 	{
 		"folke/snacks.nvim",
 		cmd = "Snacks",
@@ -24,6 +24,16 @@ return{
 			},
 			words = {
 				enabled = false,
+			},
+			indent = {
+				enabled = true,
+				char = "│",
+				only_scope = true,
+			},
+			scope = {
+				enabled = true,
+				char = "│",
+				hl = "SnacksIndentScope",
 			},
 			dashboard = {
 				enabled = true,
